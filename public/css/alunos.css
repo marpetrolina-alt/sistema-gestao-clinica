@@ -1,0 +1,1408 @@
+
+.input-foto /* =========================================
+   ALUNOS - SISTEMA DA ACADEMIA
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #F4F7FB;
+    color: #1F2937;
+}
+
+/* =========================================
+   LAYOUT
+========================================= */
+
+.alunos-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+
+    background: linear-gradient(
+        180deg,
+        #172B4D,
+        #2563EB
+    );
+
+    color: #FFFFFF;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 30px 20px;
+
+    box-shadow: 6px 0 18px rgba(0, 0, 0, .15);
+}
+
+/* =========================================
+   LOGO
+========================================= */
+
+.logo {
+    text-align: center;
+}
+
+.logo-icon {
+    width: 80px;
+    height: 80px;
+
+    margin: 0 auto 15px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, .12);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 38px;
+}
+
+.logo h2 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.logo span {
+    font-size: 13px;
+    opacity: .8;
+}
+
+/* =========================================
+   MENU
+========================================= */
+
+.menu {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin-top: 45px;
+}
+
+.menu a {
+    color: #FFFFFF;
+
+    text-decoration: none;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 14px 18px;
+
+    border-radius: 10px;
+
+    transition: .25s;
+}
+
+.menu a:visited {
+    color: #FFFFFF;
+}
+
+.menu a:hover {
+    color: #FFFFFF;
+
+    background: rgba(255, 255, 255, .15);
+}
+
+.menu a i {
+    color: inherit;
+}
+
+/* =========================================
+   ITEM SELECIONADO
+========================================= */
+
+.menu .active {
+    background: #FFFFFF;
+
+    color: #60A5FA !important;
+
+    font-weight: bold;
+}
+
+.menu .active i {
+    color: #60A5FA !important;
+}
+
+.menu .active:hover {
+    background: #FFFFFF;
+
+    color: #2563EB !important;
+}
+
+.menu .active:hover i {
+    color: #2563EB !important;
+}
+
+/* =========================================
+   SAIR
+========================================= */
+
+.logout a {
+    color: #FFFFFF;
+
+    text-decoration: none;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 14px 18px;
+
+    border-radius: 10px;
+
+    transition: .25s;
+}
+
+.logout a:visited {
+    color: #FFFFFF;
+}
+
+.logout a:hover {
+    color: #FFFFFF;
+
+    background: rgba(255, 255, 255, .15);
+}
+
+.logout a i {
+    color: inherit;
+}
+
+/* =========================================
+   CONTEÚDO
+========================================= */
+
+.content {
+    flex: 1;
+
+    padding: 35px;
+
+    min-width: 0;
+}
+
+/* =========================================
+   TOPO
+========================================= */
+
+.topbar {
+    background: #FFFFFF;
+
+    border-radius: 16px;
+
+    padding: 25px 35px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    font-size: 30px;
+
+    color: #172B4D;
+
+    margin-bottom: 6px;
+}
+
+.topbar p {
+    color: #6B7280;
+}
+
+/* =========================================
+   USUÁRIO
+========================================= */
+
+.user {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    font-weight: 600;
+
+    color: #172B4D;
+}
+
+.user i {
+    font-size: 36px;
+
+    color: #2563EB;
+}
+
+/* =========================================
+   PAINEL DE ALUNOS
+========================================= */
+
+.students-panel {
+    background: #FFFFFF;
+
+    border-radius: 18px;
+
+    padding: 30px;
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .08);
+}
+
+.panel-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    margin-bottom: 25px;
+}
+
+.panel-header h2 {
+    color: #172B4D;
+
+    font-size: 24px;
+
+    margin-bottom: 6px;
+}
+
+.panel-header p {
+    color: #6B7280;
+}
+
+/* =========================================
+   BOTÃO CADASTRAR
+========================================= */
+
+.btn-primary {
+    background: #2563EB;
+
+    color: #FFFFFF;
+
+    text-decoration: none;
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 13px 18px;
+
+    border-radius: 10px;
+
+    font-weight: 600;
+
+    transition: .25s;
+
+    white-space: nowrap;
+}
+
+.btn-primary:visited {
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    background: #1D4ED8;
+
+    color: #FFFFFF;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 18px rgba(37, 99, 235, .25);
+}
+
+/* =========================================
+   TABELA
+========================================= */
+
+.table-container {
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    min-width: 850px;
+}
+
+thead {
+    background: #F4F7FB;
+}
+
+th {
+    text-align: left;
+
+    padding: 16px;
+
+    color: #172B4D;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    border-bottom: 2px solid #E5E7EB;
+}
+
+td {
+    padding: 17px 16px;
+
+    border-bottom: 1px solid #E5E7EB;
+
+    color: #4B5563;
+
+    font-size: 14px;
+}
+
+tbody tr {
+    transition: .2s;
+}
+
+tbody tr:hover {
+    background: #F8FAFC;
+}
+
+/* =========================================
+   NOME DO ALUNO
+========================================= */
+
+.student-name {
+    color: #172B4D;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.student-name i {
+    color: #2563EB;
+
+    font-size: 20px;
+
+    margin-right: 8px;
+
+    vertical-align: middle;
+}
+
+/* =========================================
+   AÇÕES
+========================================= */
+
+.actions {
+    white-space: nowrap;
+}
+
+.actions a {
+    width: 36px;
+    height: 36px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    text-decoration: none;
+
+    margin-right: 6px;
+
+    transition: .2s;
+}
+
+/* EDITAR */
+
+.btn-edit {
+    background: #EFF6FF;
+
+    color: #2563EB;
+}
+
+.btn-edit:visited {
+    color: #2563EB;
+}
+
+.btn-edit:hover {
+    background: #2563EB;
+
+    color: #FFFFFF;
+}
+
+/* EXCLUIR */
+
+.btn-delete {
+    background: #FEF2F2;
+
+    color: #DC2626;
+}
+
+.btn-delete:visited {
+    color: #DC2626;
+}
+
+.btn-delete:hover {
+    background: #DC2626;
+
+    color: #FFFFFF;
+}
+
+/* =========================================
+   NENHUM ALUNO CADASTRADO
+========================================= */
+
+.empty {
+    text-align: center;
+
+    padding: 60px 20px;
+}
+
+.empty i {
+    display: block;
+
+    font-size: 50px;
+
+    color: #2563EB;
+
+    margin-bottom: 15px;
+}
+
+.empty strong {
+    display: block;
+
+    font-size: 18px;
+
+    color: #172B4D;
+
+    margin-bottom: 8px;
+}
+
+.empty span {
+    color: #6B7280;
+}
+
+/* =========================================
+   FORMULÁRIO DE ALUNO
+========================================= */
+
+.student-form {
+    width: 100%;
+}
+
+.form-grid {
+    display: grid;
+
+    
+      grid-template-columns: repeat(2, 1fr);
+
+    gap: 24px;
+}.
+
+.form-group {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+    min-width: 0;
+}
+
+.form-group label {
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #172B4D;
+}
+
+.form-group input {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 13px 15px;
+
+    border: 1px solid #D1D5DB;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+
+    color: #1F2937;
+
+    background: #FFFFFF;
+
+    outline: none;
+
+    transition: .2s;
+
+    
+}
+
+.form-group input:focus {
+    border-color: #2563EB;
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .10);
+}
+
+.form-group input::placeholder {
+    color: #9CA3AF;
+}
+
+/* =========================================
+   BOTÕES DO FORMULÁRIO
+========================================= */
+
+.form-actions {
+    display: flex;
+
+    justify-content: flex-end;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 30px;
+
+    padding-top: 25px;
+
+    border-top: 1px solid #E5E7EB;
+}
+
+.btn-secondary {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 13px 18px;
+
+    border-radius: 10px;
+
+    background: #F3F4F6;
+
+    color: #374151;
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+    transition: .2s;
+}
+
+.btn-secondary:visited {
+    color: #374151;
+}
+
+.btn-secondary:hover {
+    background: #E5E7EB;
+
+    color: #111827;
+}
+
+.form-actions .btn-primary {
+    border: none;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    font-size: 14px;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .content {
+        padding: 25px;
+    }
+
+    .topbar {
+        padding: 22px;
+    }
+
+    .students-panel {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .alunos-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+
+        min-height: auto;
+    }
+
+    .menu {
+        margin-top: 25px;
+    }
+
+    .logout {
+        margin-top: 25px;
+    }
+
+    .topbar {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 18px;
+    }
+
+    .panel-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .btn-primary {
+        width: 100%;
+
+        justify-content: center;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+
+        align-items: stretch;
+    }
+
+    .form-actions a,
+    .form-actions button {
+        width: 100%;
+
+        justify-content: center;
+    }
+}
+
+.status-active {
+    color: green;
+    font-weight: 600;
+}
+
+.status-inactive {
+    color: red;
+    font-weight: 600;
+}
+
+
+.student-photo {
+    width: 70px;
+    text-align: center;
+}
+
+.student-photo img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+}
+
+.student-photo i {
+    font-size: 40px;
+    color: #999;
+}
+
+/* Prévia da foto no cadastro */
+
+.photo-preview {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.photo-preview img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+} 
+
+/* FOTO ATUAL NA TELA DE EDIÇÃO */
+
+.photo-preview-edit .foto-atual {
+
+    display: block;
+
+    opacity: 1;
+
+}
+
+ 
+.photo-preview span {
+    color: #777;
+    font-size: 14px;
+}
+
+/* Botão remover foto */
+
+.btn-remove-photo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 12px;
+    padding: 9px 14px;
+
+    border: none;
+    border-radius: 6px;
+
+    background-color: #dc3545;
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.btn-remove-photo:hover {
+    background-color: #bb2d3b;
+}
+
+/* Botão personalizado para escolher foto */
+
+.input-file-custom input[type="file"] {
+    display: none !important;
+}
+
+/* Botão para escolher a foto */
+
+.btn-choose-photo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background-color: #2563eb;
+    color: #ffffff !important;
+
+    padding: 12px 18px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+
+    transition: all 0.2s ease;
+}
+
+.btn-choose-photo:hover {
+    background-color: #1d4ed8;
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-choose-photo:active {
+    transform: translateY(0);
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+/* ALTERAR FOTO */
+
+.photo-upload {
+
+    margin-top: 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+}
+
+
+.btn-select-photo {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 10px 16px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-weight: 600;
+
+    transition: 0.2s;
+
+}
+
+
+.btn-select-photo:hover {
+
+    transform: translateY(-1px);
+
+}
+
+
+.file-name {
+
+    font-size: 14px;
+
+    color: #666;
+
+}
+
+
+.photo-upload + small {
+
+    display: block;
+
+    margin-top: 8px;
+
+    color: #888;
+
+}
+/* ESCONDE O BOTÃO PADRÃO DE ESCOLHER ARQUIVO */
+
+.input-foto {
+    display: none;
+}
+
+
+/* BOTÃO PERSONALIZADO PARA ESCOLHER NOVA FOTO */
+
+.btn-escolher-foto {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: fit-content;
+
+    padding: 12px 18px;
+
+    background: #2563EB;
+    color: #FFFFFF;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-escolher-foto:hover {
+    opacity: 0.85;
+}
+
+/* CAMPO PERSONALIZADO PARA ALTERAR FOTO */
+
+.input-foto {
+    display: none;
+}
+
+.btn-escolher-foto {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: fit-content;
+
+    padding: 12px 18px;
+
+    background: #2563EB;
+    color: #FFFFFF;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.btn-escolher-foto:hover {
+    background: #1D4ED8;
+}
+
+#nome-arquivo {
+    font-size: 13px;
+
+    color: #6B7280;
+
+    margin-top: 4px;
+}
+
+.form-group small {
+    font-size: 12px;
+
+    color: #9CA3AF;
+
+    margin-top: 2px;
+}
+
+.btn-escolher-foto,
+.btn-escolher-foto:visited,
+.btn-escolher-foto:hover,
+.btn-escolher-foto:active {
+    color: #FFFFFF !important;
+}
+
+.btn-escolher-foto i {
+    color: black!important;
+}
+
+
+/* =========================================
+   MENSAGENS DO SISTEMA
+========================================= */
+
+.students-panel .alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 16px 20px;
+    margin-bottom: 24px;
+
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+
+/* MENSAGEM DE ERRO */
+
+.students-panel .alert.alert-danger {
+    background: #fee2e2 !important;
+
+    color: #b91c1c !important;
+
+    border: 1px solid #fecaca;
+
+    border-left: 5px solid #dc2626;
+}
+
+
+/* MENSAGEM DE SUCESSO */
+
+.students-panel .alert.alert-success {
+    background: #dcfce7 !important;
+
+    color: #15803d !important;
+
+    border: 1px solid #bbf7d0;
+
+    border-left: 5px solid #22c55e;
+}
+
+
+/* ÍCONE DA MENSAGEM */
+
+.students-panel .alert i {
+    font-size: 22px;
+
+    flex-shrink: 0;
+}
+
+
+/* ÍCONE DE ERRO */
+
+.students-panel .alert-danger i {
+    color: #dc2626 !important;
+}
+
+
+/* ÍCONE DE SUCESSO */
+
+.students-panel .alert-success i {
+    color: #16a34a !important;
+}
+
+
+/* =====================================================
+   IDENTIDADE VISUAL DA CLÍNICA – ETAPA 6
+   Atualização visual sem alterar funcionalidades.
+===================================================== */
+:root{
+    --clinic-navy:#18324b;
+    --clinic-blue:#3478a8;
+    --clinic-teal:#2c8c8b;
+    --clinic-bg:#f3f7fa;
+    --clinic-ink:#263746;
+    --clinic-muted:#718096;
+    --clinic-line:#e3ebf0;
+}
+body{
+    font-family:'DM Sans','Segoe UI',Arial,sans-serif;
+    background:var(--clinic-bg);
+    color:var(--clinic-ink);
+}
+.alunos-layout{background:var(--clinic-bg)}
+.sidebar{
+    width:255px;
+    background:linear-gradient(165deg,#18324b 0%,#24536b 100%);
+    box-shadow:5px 0 20px rgba(24,50,75,.08);
+    padding:28px 18px;
+}
+.logo-icon{
+    width:66px;height:66px;border-radius:20px;
+    background:rgba(255,255,255,.13);
+    color:#b9e5df;font-size:30px;
+}
+.logo h2{font-size:25px;letter-spacing:.2px}
+.logo span{color:#c6d8e3}
+.menu{gap:8px;margin-top:38px}
+.menu a{
+    padding:13px 15px;border-radius:11px;
+    color:#e6f0f5;font-weight:600;
+}
+.menu a:hover{background:rgba(255,255,255,.13);color:#fff}
+.menu .active,.menu .active:hover{
+    background:rgba(255,255,255,.15)!important;
+    color:#fff!important;
+    box-shadow:inset 3px 0 #8bd1c5;
+}
+.menu .active i,.menu .active:hover i{color:#b9e5df!important}
+.logout a{border-radius:11px;color:#e6f0f5}
+.logout a:hover{background:rgba(255,255,255,.13)}
+.content{padding:34px 42px;min-width:0}
+.topbar{
+    background:transparent;border-radius:0;padding:0;
+    box-shadow:none;margin-bottom:27px;
+}
+.topbar h1{font-size:29px;color:var(--clinic-navy);font-weight:800}
+.topbar p{color:var(--clinic-muted);font-size:13px}
+.user{gap:10px;color:var(--clinic-navy);font-size:13px}
+.user i{font-size:34px;color:var(--clinic-teal)}
+.students-panel{
+    background:#fff;border:1px solid var(--clinic-line);
+    border-radius:18px;padding:28px;
+    box-shadow:0 5px 20px rgba(32,65,85,.045);
+}
+.panel-header{margin-bottom:22px}
+.panel-header h2{font-size:20px;color:var(--clinic-navy);font-weight:800}
+.panel-header p{font-size:13px;color:var(--clinic-muted)}
+.btn-primary{
+    background:var(--clinic-teal);color:#fff;
+    border:0;border-radius:10px;padding:12px 17px;
+    font-size:13px;font-weight:700;
+    box-shadow:0 4px 10px rgba(44,140,139,.13);
+}
+.btn-primary:visited{color:#fff}
+.btn-primary:hover{background:#247977;color:#fff;transform:translateY(-1px)}
+.btn-secondary{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:11px 15px;border-radius:10px;
+    background:#edf3f6;color:#42596a;text-decoration:none;
+    font-weight:600;font-size:13px;
+}
+.btn-secondary:hover{background:#e2ebef;color:var(--clinic-navy)}
+.search-form{gap:9px}
+.search-form input{
+    min-height:43px;border:1px solid #d9e3e9;
+    border-radius:10px;padding:11px 14px;
+    background:#fbfdfe;color:var(--clinic-ink);
+    font:inherit;font-size:13px;outline:none;
+}
+.search-form input:focus,.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+    border-color:var(--clinic-teal);
+    box-shadow:0 0 0 3px rgba(44,140,139,.12);
+}
+.table-container{
+    overflow-x:auto;border:1px solid var(--clinic-line);
+    border-radius:13px;background:#fff;
+}
+table{width:100%;border-collapse:collapse;min-width:720px}
+thead{background:#f4f8fa}
+th{
+    padding:14px 15px;text-align:left;
+    color:#607687;font-size:11px;font-weight:800;
+    letter-spacing:.45px;text-transform:uppercase;
+    border-bottom:1px solid var(--clinic-line);
+}
+td{
+    padding:14px 15px;color:#465968;font-size:13px;
+    border-bottom:1px solid #edf2f5;
+}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f9fcfd}
+.student-name{font-weight:700;color:var(--clinic-navy);white-space:nowrap}
+.student-name i{color:var(--clinic-teal);margin-right:9px;font-size:17px;vertical-align:middle}
+.status-badge{padding:5px 10px;border-radius:20px;font-size:10px;letter-spacing:.3px}
+.status-ativo{background:#e5f3ec;color:#287b57}
+.status-inativo{background:#fcebea;color:#a34d49}
+.actions{white-space:nowrap}
+.btn-edit,.btn-delete,.btn-reactivate,.actions a{
+    width:34px;height:34px;display:inline-flex;
+    align-items:center;justify-content:center;
+    border-radius:9px;text-decoration:none;
+    margin:0 2px;transition:.18s;
+}
+.btn-edit{background:#eaf2f8;color:#3478a8}
+.btn-edit:hover{background:#dcebf5}
+.btn-delete{background:#fceeed;color:#b85b55}
+.btn-delete:hover{background:#f7ddda}
+.btn-reactivate{background:#e7f4ee;color:#2e8b62}
+.btn-reactivate:hover{background:#d7eee2}
+.empty{padding:42px 20px!important;text-align:center;color:var(--clinic-muted)}
+.empty i,.empty strong,.empty span{display:block}
+.empty i{font-size:30px;color:#9bb5c2;margin-bottom:9px}
+.empty strong{color:var(--clinic-navy);font-size:14px}
+.empty span{font-size:12px;margin-top:5px}
+.alert{border-radius:10px;font-size:13px}
+.alert-danger{background:#fff0ef;color:#a34d49;border:1px solid #f5d8d5}
+.alert-success{background:#eaf6ef;color:#287b57;border:1px solid #d4eadc}
+.student-form{max-width:100%}
+.form-grid{gap:19px}
+.form-group{gap:7px}
+.form-group label{font-size:12px;font-weight:700;color:#42596a}
+.form-group input,.form-group select,.form-group textarea{
+    width:100%;min-height:43px;padding:11px 13px;
+    border:1px solid #d9e3e9;border-radius:10px;
+    background:#fbfdfe;color:var(--clinic-ink);
+    font:inherit;font-size:13px;outline:none;transition:.18s;
+}
+.form-group textarea{min-height:100px;resize:vertical}
+.form-actions{gap:10px;margin-top:22px}
+.required-note,.form-help{color:var(--clinic-muted)}
+@media(max-width:1100px){
+    .content{padding:28px 25px}
+    .students-panel{padding:23px}
+}
+@media(max-width:700px){
+    .alunos-layout{display:block}
+    .sidebar{width:100%;min-height:auto;padding:17px}
+    .logo{padding-bottom:13px}
+    .logo-icon{width:48px;height:48px;font-size:23px;margin-bottom:7px}
+    .logo h2{font-size:20px}
+    .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:15px}
+    .menu a{padding:10px;font-size:12px}
+    .logout{margin-top:10px}
+    .logout a{padding:9px 10px;font-size:12px}
+    .content{padding:22px 15px}
+    .topbar{align-items:flex-start;gap:10px;flex-direction:column}
+    .topbar h1{font-size:25px}
+    .students-panel{padding:18px 14px;border-radius:14px}
+    .panel-header{align-items:flex-start;flex-direction:column;gap:13px}
+    .panel-header h2{font-size:18px}
+    .search-form{align-items:stretch}
+    .search-form input{width:100%;min-width:0}
+    .search-form .btn-primary,.search-form .btn-secondary{min-height:42px}
+    .form-grid{grid-template-columns:1fr}
+    .form-actions{flex-wrap:wrap}
+}
+
+
+/* =====================================================
+   ETAPA 7 – ACABAMENTO VISUAL DO MÓDULO DE ATENDIMENTOS
+   Mantém PHP, rotas, campos e comportamento existentes.
+===================================================== */
+.privacy-note{
+    background:#edf6f6!important;
+    color:#315f66!important;
+    border:1px solid #d8ebea;
+    border-left:4px solid var(--clinic-teal);
+    padding:14px 16px!important;
+    border-radius:10px!important;
+    margin:0 0 20px!important;
+    line-height:1.55;
+    font-size:13px;
+}
+.alert{
+    padding:13px 16px;
+    border-radius:10px;
+    margin-bottom:18px;
+    border:1px solid transparent;
+    font-size:13px;
+}
+.alert-danger{
+    background:#fff0ef!important;
+    color:#a34d49!important;
+    border-color:#f5d8d5;
+}
+.alert-success{
+    background:#eaf6ef!important;
+    color:#287b57!important;
+    border-color:#d4eadc;
+}
+.search-form{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+}
+.search-form input{
+    min-height:43px;
+    padding:11px 13px;
+    border:1px solid #d9e3e9;
+    border-radius:10px;
+    background:#fbfdfe;
+    color:var(--clinic-ink);
+    font:inherit;
+    font-size:13px;
+    outline:none;
+}
+.search-form input:focus{
+    border-color:var(--clinic-teal);
+    box-shadow:0 0 0 3px rgba(44,140,139,.12);
+}
+.search-form button{
+    cursor:pointer;
+    font-family:inherit;
+    border:0;
+}
+.search-form .btn-primary{
+    width:auto;
+}
+.empty-note{
+    padding:16px 18px!important;
+    background:#fff7ed!important;
+    color:#92521b!important;
+    border:1px solid #f4dfc6;
+    border-radius:10px!important;
+    margin-top:15px!important;
+    font-size:13px;
+    line-height:1.5;
+}
+.form-group select{
+    width:100%;
+    min-height:45px;
+    padding:11px 13px;
+    border:1px solid #d9e3e9;
+    border-radius:10px;
+    background:#fbfdfe;
+    color:var(--clinic-ink);
+    font:inherit;
+    font-size:13px;
+    outline:none;
+    transition:.18s;
+}
+.form-group select:focus{
+    border-color:var(--clinic-teal);
+    box-shadow:0 0 0 3px rgba(44,140,139,.12);
+}
+.form-help{
+    font-size:12px;
+    color:var(--clinic-muted);
+    margin-top:7px;
+    line-height:1.5;
+}
+.patient-summary{
+    background:linear-gradient(135deg,#fff 0%,#f5fafb 100%)!important;
+    border:1px solid var(--clinic-line)!important;
+    border-left:4px solid var(--clinic-teal)!important;
+    border-radius:14px!important;
+    padding:21px 23px!important;
+    margin-bottom:20px!important;
+    box-shadow:0 4px 14px rgba(32,65,85,.035);
+}
+.patient-summary h2{
+    margin:0 0 10px!important;
+    color:var(--clinic-navy)!important;
+    font-size:19px;
+    font-weight:800;
+}
+.patient-summary h2 i{color:var(--clinic-teal)}
+.patient-summary p{
+    margin:5px 0!important;
+    color:#607687!important;
+    font-size:13px;
+}
+.history-count{
+    display:inline-flex;
+    margin-top:12px!important;
+    padding:6px 11px;
+    border-radius:20px;
+    background:#e8f4f2;
+    color:#287977!important;
+    font-size:12px!important;
+    font-weight:700;
+}
+.back-link{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:18px;
+    text-decoration:none;
+    color:#496577!important;
+    font-size:13px;
+    font-weight:700;
+}
+.back-link:hover{color:var(--clinic-teal)!important}
+@media(max-width:700px){
+    .search-form{align-items:stretch}
+    .search-form input,.search-form .btn-primary,.search-form .btn-secondary{
+        width:100%;
+        min-width:0;
+    }
+    .search-form .btn-primary{justify-content:center}
+    .patient-summary{padding:17px!important}
+    .patient-summary h2{font-size:17px}
+    .form-group select{min-height:44px}
+}

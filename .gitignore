@@ -1,0 +1,31 @@
+# Configurações e credenciais
+.env
+.env.*
+!.env.example
+
+# Fotografias e uploads de testes
+/public/uploads/
+/uploads/
+
+# Arquivos temporários
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Dependências
+/vendor/
+/node_modules/
+
+# Editores
+/.idea/
+/.vscode/
+
+# Backup do banco antigo da academia
+/database/academia.sql.bak
+
+/database/Database.php
+
+# Arquivos auxiliares antigos
+/public/criar_usuario.php
+/public/gerar_senha.php
