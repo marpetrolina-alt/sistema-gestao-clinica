@@ -8,6 +8,16 @@ O Sistema de Gestão Clínica tem como objetivo facilitar o cadastro e o gerenci
 
 O projeto representa a evolução de uma proposta anterior de sistema de controle de acesso, adaptada para atender às necessidades administrativas de uma clínica.
 
+## Acompanhamento do Projeto
+
+O desenvolvimento e a evolução do Sistema de Gestão Clínica podem ser acompanhados pelo repositório oficial no GitHub.
+
+**Repositório:** [Sistema de Gestão Clínica](https://github.com/marpetrolina-alt/sistema-gestao-clinica)
+
+Nesse espaço estão disponíveis os arquivos do projeto, o histórico de atualizações, os registros de desenvolvimento e a documentação técnica.
+
+O repositório será atualizado conforme o avanço das próximas etapas do projeto.
+
 ## Funcionalidades implementadas
 
 - Cadastro, edição e gerenciamento de pacientes.
